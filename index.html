@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Polyhedron - AI Art Prompts Gallery</title>
+    <meta name="description" content="Curated AI art prompts and inspiration gallery." />
+    <link rel="preconnect" href="https://img1.aiart.pics" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="AI Polyhedron home">AI Polyhedron</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#browse" data-i18n="navPrompts">提示词库</a>
+        <a href="/#collections" data-i18n="navCollections">精选专题</a>
+        <a href="/tools/" data-i18n="navTools">AI 工具集</a>
+        <a href="#creators" data-i18n="navCreators">创作者们</a>
+        <a href="/about/" data-i18n="navAbout">关于</a>
+      </nav>
+      <div class="subpage-buttons" aria-label="Sub pages">
+        <a href="/tools/" data-i18n="navTools">AI 工具集</a>
+        <a href="/about/" data-i18n="navAbout">关于</a>
+      </div>
+      <div class="header-actions">
+        <button class="icon-text" id="langToggle" type="button" aria-label="Change language">
+          <span id="langLabel">中</span>
+          <span class="chevron">⌄</span>
+        </button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Theme">
+          <span id="themeIcon">▱</span>
+        </button>
+        <a class="github-link" href="https://github.com/Jermic/awesome-aiart-pics-prompts" target="_blank" rel="noreferrer">
+          <span class="github-mark" aria-hidden="true">◖</span>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="logo-tile" aria-hidden="true">
+          <span>AI<br />POLY<br />HEDRON</span>
+        </div>
+        <h1>
+          <span data-i18n="heroTitle">AI 图像生成提示词</span>
+          <strong data-i18n="heroAccent">灵感库</strong>
+        </h1>
+        <p data-i18n="heroDesc">
+          精选 12,000+ Gemini、ChatGPT、Midjourney、Stable Diffusion 提示词。覆盖文案、设计、绘画全场景，免费复制，激发 AI 创作灵感。
+        </p>
+        <div class="hero-actions">
+          <a class="pill secondary" href="#creators"><span>↗</span><span data-i18n="followCreators">一键关注创作者们</span></a>
+          <button class="pill warm" type="button" id="communityButton"><span>✣</span><span data-i18n="joinCommunity">加入交流群 · 共建提示词社区</span></button>
+          <a class="pill dark" href="https://github.com/Jermic/awesome-aiart-pics-prompts" target="_blank" rel="noreferrer"><span>◖</span>GitHub</a>
+        </div>
+        <label class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="搜索提示词或作者..." />
+        </label>
+      </section>
+
+      <section class="category-band" aria-label="Prompt categories">
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="browse" id="browse">
+        <div class="control-row">
+          <div class="tabs" role="group" aria-label="Prompt type">
+            <button class="tab active" type="button" data-filter="all"><span>▦</span><span data-i18n="all">全部</span></button>
+            <button class="tab" type="button" data-filter="featured"><span>☆</span><span data-i18n="featured">精选</span></button>
+          </div>
+          <div class="right-controls">
+            <div class="result-count"><strong id="resultCount">0</strong><span data-i18n="results">个结果</span></div>
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button class="view-btn active" id="masonryBtn" type="button" aria-label="Masonry view">▥</button>
+              <button class="view-btn" id="gridBtn" type="button" aria-label="Grid view">▦</button>
+            </div>
+            <label class="select-wrap">
+              <span>▧</span>
+              <select id="mediaSelect" aria-label="Media type">
+                <option value="all" data-i18n="allMedia">全部</option>
+                <option value="image" data-i18n="imagesOnly">仅图片</option>
+                <option value="video" data-i18n="videosOnly">仅视频</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span>↕</span>
+              <select id="sortSelect" aria-label="Sort">
+                <option value="newest" data-i18n="newest">最新发布</option>
+                <option value="added" data-i18n="latestAdded">最新收录</option>
+                <option value="oldest" data-i18n="oldest">最早发布</option>
+                <option value="random" data-i18n="random">随机排序</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="active-filters hidden" id="activeFilters">
+          <div>
+            <span data-i18n="activeFilters">当前筛选</span>
+            <button type="button" id="clearFilters" data-i18n="clearAll">清除全部</button>
+          </div>
+          <div class="filter-chips" id="filterChips"></div>
+        </div>
+
+        <div class="gallery masonry" id="gallery" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <div>⌕</div>
+          <h2 data-i18n="noPromptsTitle">没有找到提示词</h2>
+          <p data-i18n="noPromptsDesc">试试更换关键词、分类或媒体类型。</p>
+        </div>
+      </section>
+
+      <section class="info-section" id="collections">
+        <div>
+          <p class="eyebrow" data-i18n="collectionsEyebrow">精选专题库</p>
+          <h2 data-i18n="collectionsTitle">按创作场景整理提示词灵感</h2>
+        </div>
+        <div class="info-grid">
+          <article><span>01</span><strong data-i18n="collectionOne">商业摄影</strong><p data-i18n="collectionOneDesc">产品、香水、食品和广告级构图提示词。</p></article>
+          <article><span>02</span><strong data-i18n="collectionTwo">人物肖像</strong><p data-i18n="collectionTwoDesc">棚拍、时尚大片、自然光和叙事肖像。</p></article>
+          <article><span>03</span><strong data-i18n="collectionThree">场景概念</strong><p data-i18n="collectionThreeDesc">建筑、室内、城市、幻想世界和视觉开发。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="about">
+      <div>
+        <div class="footer-brand"><span class="mini-logo">AI</span><strong>AI Polyhedron</strong></div>
+        <p data-i18n="footerDesc">Curated AI art prompts and inspirations for image generation.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/#browse" data-i18n="navPrompts">提示词库</a>
+        <a href="/#collections" data-i18n="navCollections">精选专题</a>
+        <a href="/tools/" data-i18n="navTools">AI 工具集</a>
+        <a href="#creators" data-i18n="navCreators">创作者们</a>
+      </div>
+    </footer>
+
+    <div class="modal hidden" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-backdrop" type="button" id="modalBackdrop" aria-label="Close"></button>
+      <article class="modal-panel">
+        <button class="close-button" id="closeModal" type="button" aria-label="Close">×</button>
+        <div class="modal-media">
+          <img id="modalImage" alt="" />
+          <div class="author-badge" id="modalAuthorBadge"></div>
+        </div>
+        <div class="modal-content">
+          <span class="model-badge" id="modalModel"></span>
+          <h2 id="modalTitle"></h2>
+          <button class="author-button" type="button" id="modalAuthor"></button>
+          <div class="tag-list" id="modalTags"></div>
+          <div class="prompt-box">
+            <div>
+              <span data-i18n="promptLabel">提示词</span>
+              <button type="button" id="smallCopy" data-i18n="copy">复制</button>
+            </div>
+            <pre id="modalPrompt"></pre>
+          </div>
+          <div class="modal-actions">
+            <button class="share-button" type="button" id="shareButton"><span>⌯</span><span data-i18n="share">分享</span></button>
+            <button class="copy-button" type="button" id="copyPrompt"><span>▣</span><span data-i18n="copyPrompt">复制提示词</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

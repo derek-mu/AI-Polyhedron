@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 工具集 - AI Polyhedron</title>
+    <meta name="description" content="精选 AI 绘画、写作、开发工具、模型站和辅助资源。" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="tools">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="AI Polyhedron home">AI Polyhedron</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#browse" data-i18n="navPrompts">提示词库</a>
+        <a href="/#collections" data-i18n="navCollections">精选专题</a>
+        <a class="active" href="/tools/" data-i18n="navTools">AI 工具集</a>
+        <a href="/#creators" data-i18n="navCreators">创作者们</a>
+        <a href="/about/" data-i18n="navAbout">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-text" id="langToggle" type="button" aria-label="Change language">
+          <span id="langLabel">中</span>
+          <span class="chevron">⌄</span>
+        </button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Theme">
+          <span id="themeIcon">▱</span>
+        </button>
+        <a class="github-link" href="https://github.com/Jermic/awesome-aiart-pics-prompts" target="_blank" rel="noreferrer">
+          <span class="github-mark" aria-hidden="true">◖</span>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-hero compact">
+        <h1 data-i18n="toolsTitle">AI 工具集</h1>
+        <p data-i18n="toolsDesc">精选最好用的 AI 绘画、写作、开发工具、模型站和辅助资源，助你的创作一臂之力。</p>
+        <label class="page-search">
+          <span>⌕</span>
+          <input id="toolSearch" type="search" data-i18n-placeholder="toolsSearch" placeholder="搜索工具..." />
+        </label>
+      </section>
+
+      <section class="tool-filters" id="toolFilters" aria-label="Tool filters"></section>
+      <section class="tool-sections" id="toolSections" aria-live="polite"></section>
+      <div class="empty-state hidden" id="toolEmpty">
+        <div>⌕</div>
+        <h2 data-i18n="noToolsTitle">没有找到工具</h2>
+        <p data-i18n="noToolsDesc">试试换一个关键词或分类。</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <div class="footer-brand"><span class="mini-logo">AI</span><strong>AI Polyhedron</strong></div>
+        <p data-i18n="footerDesc">为图像生成整理的 AI 艺术提示词与灵感图库。</p>
+      </div>
+      <div class="footer-links">
+        <a href="/#browse" data-i18n="navPrompts">提示词库</a>
+        <a href="/#collections" data-i18n="navCollections">精选专题</a>
+        <a href="/tools/" data-i18n="navTools">AI 工具集</a>
+        <a href="/about/" data-i18n="navAbout">关于</a>
+      </div>
+    </footer>
+
+    <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/pages.js"></script>
+  </body>
+</html>
