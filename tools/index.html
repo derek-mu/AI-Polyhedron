@@ -25,6 +25,7 @@
         <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Theme">
           <span id="themeIcon">▱</span>
         </button>
+        <button class="login-button" id="loginButton" type="button" data-i18n="login">登录</button>
         <a class="github-link" href="https://github.com/Jermic/awesome-aiart-pics-prompts" target="_blank" rel="noreferrer">
           <span class="github-mark" aria-hidden="true">◖</span>
           <span>GitHub</span>
@@ -65,6 +66,20 @@
     </footer>
 
     <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+    <div class="auth-modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="auth-backdrop" id="authBackdrop" type="button" aria-label="Close"></button>
+      <section class="auth-panel">
+        <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+        <div class="auth-mark">AI</div>
+        <h2 id="authTitle" data-i18n="signInTitle">登录 AI Polyhedron</h2>
+        <p data-i18n="signInDesc">选择一种登录方式，保存你的收藏和提示词灵感。</p>
+        <button class="google-login" id="googleLogin" type="button">
+          <span class="google-icon">G</span>
+          <span data-i18n="googleSignIn">使用 Google 登录</span>
+        </button>
+        <small data-i18n="authTerms">继续即表示你同意使用 AI Polyhedron 的基础账户服务。</small>
+      </section>
+    </div>
     <div class="toast" id="toast" role="status"></div>
     <script src="/pages.js"></script>
   </body>

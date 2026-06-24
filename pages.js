@@ -5,7 +5,13 @@ const pageI18n = {
     navTools: "AI 工具集",
     navCreators: "创作者们",
     navAbout: "关于",
+    login: "登录",
     footerDesc: "为图像生成整理的 AI 艺术提示词与灵感图库。",
+    signInTitle: "登录 AI Polyhedron",
+    signInDesc: "选择一种登录方式，保存你的收藏和提示词灵感。",
+    googleSignIn: "使用 Google 登录",
+    authTerms: "继续即表示你同意使用 AI Polyhedron 的基础账户服务。",
+    googleAuthSoon: "Google 登录入口已准备好，接入 OAuth 后即可启用。",
     toolsTitle: "AI 工具集",
     toolsDesc: "精选最好用的 AI 绘画、写作、开发工具、模型站和辅助资源，助你的创作一臂之力。",
     toolsSearch: "搜索工具...",
@@ -41,7 +47,13 @@ const pageI18n = {
     navTools: "AI Tools",
     navCreators: "Creators",
     navAbout: "About",
+    login: "Sign in",
     footerDesc: "Curated AI art prompts and inspirations for image generation.",
+    signInTitle: "Sign in to AI Polyhedron",
+    signInDesc: "Choose a sign-in method to save favorites and prompt inspiration.",
+    googleSignIn: "Continue with Google",
+    authTerms: "By continuing, you agree to use AI Polyhedron's basic account service.",
+    googleAuthSoon: "Google sign-in is ready for OAuth integration.",
     toolsTitle: "AI Tools",
     toolsDesc: "A curated directory of AI image, writing, development, model and workflow resources for faster creative work.",
     toolsSearch: "Search tools...",
@@ -243,9 +255,35 @@ function renderTools() {
   if (empty) empty.classList.toggle("hidden", sections.length !== 0);
 }
 
+function showPageToast(message) {
+  const toast = q("#toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showPageToast.timer);
+  showPageToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+function openPageAuthModal() {
+  q("#authModal")?.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closePageAuthModal() {
+  q("#authModal")?.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
 function bindPageEvents() {
   q("#langToggle")?.addEventListener("click", () => applyPageLanguage(pageState.lang === "zh" ? "en" : "zh"));
   q("#themeToggle")?.addEventListener("click", () => applyPageTheme(pageState.theme === "dark" ? "light" : "dark"));
+  q("#loginButton")?.addEventListener("click", openPageAuthModal);
+  q("#authClose")?.addEventListener("click", closePageAuthModal);
+  q("#authBackdrop")?.addEventListener("click", closePageAuthModal);
+  q("#googleLogin")?.addEventListener("click", () => showPageToast(pageI18n[pageState.lang].googleAuthSoon));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !q("#authModal")?.classList.contains("hidden")) closePageAuthModal();
+  });
   q("#toolSearch")?.addEventListener("input", (event) => {
     pageState.query = event.target.value;
     renderTools();

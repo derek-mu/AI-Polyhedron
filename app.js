@@ -7,6 +7,7 @@ const i18n = {
     navTools: "AI 工具集",
     navCreators: "创作者们",
     navAbout: "关于",
+    login: "登录",
     heroTitle: "AI 图像生成提示词",
     heroAccent: "灵感库",
     heroDesc: "精选 12,000+ Gemini、ChatGPT、Midjourney、Stable Diffusion 提示词。覆盖文案、设计、绘画全场景，免费复制，激发 AI 创作灵感。",
@@ -33,6 +34,11 @@ const i18n = {
     copyPrompt: "复制提示词",
     copied: "提示词已复制",
     linkCopied: "分享链接已复制",
+    signInTitle: "登录 AI Polyhedron",
+    signInDesc: "选择一种登录方式，保存你的收藏和提示词灵感。",
+    googleSignIn: "使用 Google 登录",
+    authTerms: "继续即表示你同意使用 AI Polyhedron 的基础账户服务。",
+    googleAuthSoon: "Google 登录入口已准备好，接入 OAuth 后即可启用。",
     collectionsEyebrow: "精选专题库",
     collectionsTitle: "按创作场景整理提示词灵感",
     collectionOne: "商业摄影",
@@ -50,6 +56,7 @@ const i18n = {
     navTools: "AI Tools",
     navCreators: "Creators",
     navAbout: "About",
+    login: "Sign in",
     heroTitle: "AI Art Generation",
     heroAccent: "Prompt Gallery",
     heroDesc: "Curated 12,000+ Gemini, ChatGPT, Midjourney and Stable Diffusion prompts for copy, design and illustration workflows.",
@@ -76,6 +83,11 @@ const i18n = {
     copyPrompt: "Copy prompt",
     copied: "Prompt copied",
     linkCopied: "Share link copied",
+    signInTitle: "Sign in to AI Polyhedron",
+    signInDesc: "Choose a sign-in method to save favorites and prompt inspiration.",
+    googleSignIn: "Continue with Google",
+    authTerms: "By continuing, you agree to use AI Polyhedron's basic account service.",
+    googleAuthSoon: "Google sign-in is ready for OAuth integration.",
     collectionsEyebrow: "Collections",
     collectionsTitle: "Prompt inspiration organized by creative workflow",
     collectionOne: "Commercial Photo",
@@ -479,9 +491,23 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
+function openAuthModal() {
+  $("#authModal")?.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAuthModal() {
+  $("#authModal")?.classList.add("hidden");
+  if ($("#promptModal")?.classList.contains("hidden")) document.body.style.overflow = "";
+}
+
 function bindEvents() {
   $("#langToggle").addEventListener("click", () => setLanguage(state.lang === "zh" ? "en" : "zh"));
   $("#themeToggle").addEventListener("click", () => setTheme(state.theme === "dark" ? "light" : "dark"));
+  $("#loginButton")?.addEventListener("click", openAuthModal);
+  $("#authClose")?.addEventListener("click", closeAuthModal);
+  $("#authBackdrop")?.addEventListener("click", closeAuthModal);
+  $("#googleLogin")?.addEventListener("click", () => showToast(i18n[state.lang].googleAuthSoon));
   $("#searchInput").addEventListener("input", (event) => {
     state.query = event.target.value;
     render();
@@ -546,6 +572,7 @@ function bindEvents() {
   $("#closeModal").addEventListener("click", closeModal);
   $("#modalBackdrop").addEventListener("click", closeModal);
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("#authModal")?.classList.contains("hidden")) closeAuthModal();
     if (event.key === "Escape" && !$("#promptModal").classList.contains("hidden")) closeModal();
   });
   $("#copyPrompt").addEventListener("click", () => state.selected && copyText(state.selected.prompt, i18n[state.lang].copied));

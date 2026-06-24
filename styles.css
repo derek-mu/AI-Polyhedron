@@ -140,6 +140,27 @@ a {
   min-height: 36px;
 }
 
+.login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(20, 20, 20, 0.08);
+}
+
+.login-button:hover {
+  transform: translateY(-1px);
+}
+
 .icon-button {
   width: 36px;
   border-radius: var(--radius);
@@ -939,6 +960,117 @@ a {
   transform: translate(-50%, 0);
 }
 
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.62);
+  cursor: pointer;
+}
+
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  width: min(420px, calc(100vw - 32px));
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+  text-align: center;
+}
+
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.auth-mark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 8px;
+  background: #050505;
+  color: white;
+  font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+  font-size: 24px;
+}
+
+.auth-panel h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.auth-panel p {
+  margin: 12px 0 24px;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.google-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.google-login:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--line));
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.08);
+}
+
+.google-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: conic-gradient(from -45deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4);
+  color: white;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.auth-panel small {
+  display: block;
+  margin-top: 18px;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .page-shell {
   max-width: 1536px;
   margin: 0 auto;
@@ -1329,6 +1461,11 @@ a {
     font-size: 12px;
   }
 
+  .login-button {
+    min-height: 34px;
+    padding: 0 12px;
+  }
+
   .hero {
     min-height: 680px;
   }
@@ -1414,11 +1551,23 @@ a {
   }
 
   .site-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
   }
 
   .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .header-actions .icon-text,
+  .header-actions .icon-button,
+  .header-actions .github-link {
     display: none;
+  }
+
+  .login-button {
+    padding: 0 13px;
+  }
   }
 
   .hero h1 {
